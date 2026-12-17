@@ -152,10 +152,25 @@ def normalize(text: str) -> str:
 
 @st.cache_data(show_spinner=False)
 def list_images(folder: str):
-    if not os.path.exists(folder):
-        return []
-    files = [f for f in sorted(os.listdir(folder)) if f.lower().endswith(IMAGE_EXTS)]
-    return [(os.path.join(folder, f), os.path.splitext(f)[0], normalize(os.path.splitext(f)[0])) for f in files]
+    """Quét ảnh trong thư mục `images` (kể cả thư mục con) và cả thư mục gốc của app."""
+    found, seen = [], set()
+
+    def add(path: str):
+        fname = os.path.basename(path)
+        if not fname.lower().endswith(IMAGE_EXTS) or fname in seen:
+            return
+        seen.add(fname)
+        stem = os.path.splitext(fname)[0]
+        found.append((path, stem, normalize(stem)))
+
+    if os.path.isdir(folder):
+        for root, _, files in os.walk(folder):
+            for f in sorted(files):
+                add(os.path.join(root, f))
+    for f in sorted(os.listdir(".")):
+        if os.path.isfile(f):
+            add(f)
+    return found
 
 
 def find_all_product_images(query: str):
