@@ -135,6 +135,28 @@ div[data-testid="stCaptionContainer"] {color:#A9A59A; text-align:center;}
 }
 .tip b {color:#F1DC8A;}
 .footer {text-align:center; color:#5F5C54; font-size:.78rem; margin-top:2.5rem;}
+
+/* ===== Tối ưu cho điện thoại ===== */
+div[data-testid="stHorizontalBlock"] {flex-direction: row !important; flex-wrap: wrap !important; gap: .6rem !important;}
+div[data-testid="stColumn"], div[data-testid="column"] {min-width: 0 !important; width: auto !important; flex: 1 1 30% !important;}
+.stButton > button p {overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin:0;}
+
+@media (max-width: 640px) {
+  .block-container {padding-left: .9rem; padding-right: .9rem; padding-top: 1.2rem;}
+  .hero h1 {font-size: 1.7rem;}
+  .hero p {font-size: .85rem;}
+  .hero .badge {font-size: .6rem; letter-spacing: .12em; padding: .25rem .7rem;}
+  div[data-testid="stTextInput"] input {font-size: .95rem; padding: .85rem 1rem;}
+  .stats {gap: .4rem;}
+  .stat {padding: .7rem .3rem;}
+  .stat b {font-size: 1.25rem;}
+  .stat span {font-size: .58rem; letter-spacing: 0;}
+  .stButton > button, .stDownloadButton > button {font-size: .78rem; padding: .35rem .5rem;}
+  .result-bar {font-size: .82rem; padding: .6rem .8rem;}
+  div[data-testid="stCaptionContainer"] p {font-size: .75rem;}
+  .tip {font-size: .8rem; padding: .75rem .9rem;}
+  .empty {font-size: .9rem;}
+}
 </style>
 """,
     unsafe_allow_html=True,
