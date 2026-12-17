@@ -197,11 +197,15 @@ if search_query:
         )
 
 # ---------- MẸO ----------
-with st.expander("🎙️ Mẹo nhập bằng giọng nói trên điện thoại Samsung"):
-    st.markdown(
-        "Nếu app không nhận diện được tiếng Việt, hãy tìm biểu tượng bánh răng ⚙️ "
-        "trên bàn phím Samsung → chọn **Nhập bằng giọng nói** → chọn "
-        "**Nhập bằng giọng nói của Google**."
-    )
+st.markdown(
+    """
+<div class="tip">
+  <b>🎙️ Mẹo nhập bằng giọng nói trên điện thoại Samsung</b><br>
+  Nếu app không nhận diện được tiếng Việt, hãy tìm biểu tượng bánh răng ⚙️ trên bàn phím Samsung
+  → chọn <b>Nhập bằng giọng nói</b> → chọn <b>Nhập bằng giọng nói của Google</b>.
+</div>
+""",
+    unsafe_allow_html=True,
+)
 
 st.markdown('<div class="footer">© Phong Boutique</div>', unsafe_allow_html=True)
